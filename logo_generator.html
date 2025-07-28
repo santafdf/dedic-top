@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MANDES Logo Generator</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #1a1a1a;
+        }
+        
+        .logo-container {
+            position: relative;
+            width: 600px;
+            height: 300px;
+            background: linear-gradient(135deg, #2d1b3d 0%, #4a1b3d 50%, #6b1b4a 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .background-biohazard {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 200px;
+            color: rgba(255, 255, 255, 0.05);
+            z-index: 1;
+        }
+        
+        .text-container {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+        
+        .main-text {
+            font-family: 'Arial', sans-serif;
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .main-text .letter {
+            display: inline-block;
+            margin: 0 2px;
+        }
+        
+        .main-text .letter:nth-child(odd) {
+            color: #9d4edd;
+        }
+        
+        .main-text .letter:nth-child(even) {
+            color: #ffffff;
+        }
+        
+        .biohazard-icon {
+            display: inline-block;
+            color: #ffffff;
+            font-size: 24px;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+        
+        .sub-text {
+            font-family: 'Arial', sans-serif;
+            font-size: 24px;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+        
+        .texture-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(255,255,255,0.02) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255,255,255,0.02) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 3;
+        }
+    </style>
+</head>
+<body>
+    <div class="logo-container">
+        <div class="background-biohazard">☣</div>
+        <div class="texture-overlay"></div>
+        <div class="text-container">
+            <div class="main-text">
+                <span class="biohazard-icon">☣</span>
+                <span class="letter">О</span>
+                <span class="letter">Т</span>
+                <span class="letter">З</span>
+                <span class="letter">Ы</span>
+                <span class="letter">В</span>
+                <span class="letter">Ы</span>
+            </div>
+            <div class="sub-text">MANDES</div>
+        </div>
+    </div>
+    
+    <script>
+        // Add some interactive effects
+        document.addEventListener('DOMContentLoaded', function() {
+            const letters = document.querySelectorAll('.letter');
+            
+            letters.forEach((letter, index) => {
+                letter.style.transition = 'all 0.3s ease';
+                
+                letter.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.1)';
+                    this.style.textShadow = '0 0 10px currentColor';
+                });
+                
+                letter.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                    this.style.textShadow = 'none';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
