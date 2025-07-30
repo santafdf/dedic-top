@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Магазин серверов Minecraft</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>Магазин серверов Minecraft</h1>
+  </header>
+  <main>
+    <div class="servers">
+      <% servers.forEach(server => { %>
+        <div class="server-card">
+          <img src="<%= server.image %>" alt="<%= server.name %>">
+          <h2><%= server.name %></h2>
+          <p><%= server.description %></p>
+          <div class="price">Цена: <%= server.price %>₽</div>
+          <button>Купить</button>
+        </div>
+      <% }) %>
+    </div>
+  </main>
+  <footer>
+    <p>&copy; <%= new Date().getFullYear() %> Minecraft Shop</p>
+  </footer>
+</body>
+</html>
