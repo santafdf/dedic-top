@@ -1,0 +1,141 @@
+<%- include('partials/header', { title: 'Все серверы' }) %>
+
+<div class="container mt-5 pt-5">
+    <!-- Заголовок и поиск -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <h1>Все серверы</h1>
+            <p class="text-muted">Найдите идеальный сервер для игры</p>
+        </div>
+        <div class="col-md-6">
+            <form method="GET" action="/servers" class="d-flex">
+                <input type="text" name="search" class="form-control me-2" 
+                       placeholder="Поиск серверов..." value="<%= searchQuery %>">
+                <input type="hidden" name="type" value="<%= currentType %>">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-search"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Фильтры -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="filter-tabs">
+                <a href="/servers?type=all" class="filter-tab <%= currentType === 'all' ? 'active' : '' %>">
+                    <i class="fas fa-th"></i> Все
+                </a>
+                <a href="/servers?type=skyblock" class="filter-tab <%= currentType === 'skyblock' ? 'active' : '' %>">
+                    <i class="fas fa-cloud"></i> SkyBlock
+                </a>
+                <a href="/servers?type=survival" class="filter-tab <%= currentType === 'survival' ? 'active' : '' %>">
+                    <i class="fas fa-tree"></i> Survival
+                </a>
+                <a href="/servers?type=creative" class="filter-tab <%= currentType === 'creative' ? 'active' : '' %>">
+                    <i class="fas fa-paint-brush"></i> Creative
+                </a>
+                <a href="/servers?type=prison" class="filter-tab <%= currentType === 'prison' ? 'active' : '' %>">
+                    <i class="fas fa-lock"></i> Prison
+                </a>
+                <a href="/servers?type=factions" class="filter-tab <%= currentType === 'factions' ? 'active' : '' %>">
+                    <i class="fas fa-flag"></i> Factions
+                </a>
+                <a href="/servers?type=mini-games" class="filter-tab <%= currentType === 'mini-games' ? 'active' : '' %>">
+                    <i class="fas fa-gamepad"></i> Mini-Games
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Серверы -->
+    <div class="row g-4">
+        <% if (servers.length === 0) { %>
+            <div class="col-12">
+                <div class="text-center py-5">
+                    <i class="fas fa-search fa-4x text-muted mb-3"></i>
+                    <h3>Серверы не найдены</h3>
+                    <p class="text-muted">Попробуйте изменить критерии поиска</p>
+                    <a href="/servers" class="btn btn-primary">Показать все серверы</a>
+                </div>
+            </div>
+        <% } else { %>
+            <% servers.forEach(server => { %>
+                <div class="col-lg-4 col-md-6">
+                    <div class="server-card h-100">
+                        <div class="server-image">
+                            <img src="<%= server.image %>" alt="<%= server.name %>" 
+                                 onerror="this.src='https://via.placeholder.com/400x200/2196F3/FFFFFF?text=<%= server.type %>'"
+                                 class="card-img-top">
+                            <div class="server-type-badge">
+                                <%= server.type %>
+                            </div>
+                        </div>
+                        
+                        <div class="card-body">
+                            <h5 class="card-title"><%= server.name %></h5>
+                            <p class="card-text"><%= server.description %></p>
+                            
+                            <div class="server-info">
+                                <div class="info-item">
+                                    <i class="fas fa-users"></i>
+                                    <span><%= server.players %> игроков</span>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fas fa-code-branch"></i>
+                                    <span>v<%= server.version %></span>
+                                </div>
+                            </div>
+                            
+                            <div class="server-features">
+                                <% server.features.slice(0, 2).forEach(feature => { %>
+                                    <span class="feature-badge"><%= feature %></span>
+                                <% }); %>
+                                <% if (server.features.length > 2) { %>
+                                    <span class="feature-badge more">+<%= server.features.length - 2 %></span>
+                                <% } %>
+                            </div>
+                            
+                            <div class="server-price">
+                                <span class="price"><%= server.price %> ₽</span>
+                                <span class="period">/месяц</span>
+                            </div>
+                        </div>
+                        
+                        <div class="card-footer">
+                            <div class="server-actions">
+                                <a href="/server/<%= server.id %>" class="btn btn-outline-primary">
+                                    <i class="fas fa-info-circle"></i>
+                                    Подробнее
+                                </a>
+                                <button class="btn btn-primary add-to-cart" data-server-id="<%= server.id %>">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    В корзину
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <% }); %>
+        <% } %>
+    </div>
+
+    <!-- Информация о результатах -->
+    <% if (servers.length > 0) { %>
+        <div class="row mt-4">
+            <div class="col-12">
+                <p class="text-muted text-center">
+                    Показано <%= servers.length %> <%= servers.length === 1 ? 'сервер' : 'серверов' %>
+                    <% if (currentType !== 'all') { %>
+                        в категории "<%= currentType %>"
+                    <% } %>
+                    <% if (searchQuery) { %>
+                        по запросу "<%= searchQuery %>"
+                    <% } %>
+                </p>
+            </div>
+        </div>
+    <% } %>
+</div>
+
+<%- include('partials/footer') %>
