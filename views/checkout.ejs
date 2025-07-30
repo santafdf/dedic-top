@@ -1,0 +1,259 @@
+<%- include('partials/header', { title: 'Оформление заказа' }) %>
+
+<div class="container mt-5 pt-5">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="mb-4">
+                <i class="fas fa-credit-card me-2"></i>
+                Оформление заказа
+            </h1>
+        </div>
+    </div>
+
+    <form method="POST" action="/checkout" id="checkoutForm">
+        <div class="row">
+            <!-- Форма заказа -->
+            <div class="col-lg-8">
+                <div class="checkout-form">
+                    <!-- Контактная информация -->
+                    <div class="form-section">
+                        <h4><i class="fas fa-user me-2"></i>Контактная информация</h4>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="name" class="form-label">Имя *</label>
+                                    <input type="text" class="form-control" id="name" name="name" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="lastname" class="form-label">Фамилия</label>
+                                    <input type="text" class="form-control" id="lastname" name="lastname">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email *</label>
+                                    <input type="email" class="form-control" id="email" name="email" required>
+                                    <div class="form-text">На этот email будут отправлены данные для подключения</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="phone" class="form-label">Телефон</label>
+                                    <input type="tel" class="form-control" id="phone" name="phone" placeholder="+7 (999) 123-45-67">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Информация об игроке -->
+                    <div class="form-section">
+                        <h4><i class="fas fa-gamepad me-2"></i>Игровая информация</h4>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="minecraft_nick" class="form-label">Ник в Minecraft *</label>
+                                    <input type="text" class="form-control" id="minecraft_nick" name="minecraft_nick" required>
+                                    <div class="form-text">Ваш игровой ник для доступа к серверу</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="minecraft_version" class="form-label">Версия Minecraft</label>
+                                    <select class="form-select" id="minecraft_version" name="minecraft_version">
+                                        <option value="1.20.1">1.20.1 (Рекомендуется)</option>
+                                        <option value="1.19.4">1.19.4</option>
+                                        <option value="1.18.2">1.18.2</option>
+                                        <option value="1.17.1">1.17.1</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Способ оплаты -->
+                    <div class="form-section">
+                        <h4><i class="fas fa-credit-card me-2"></i>Способ оплаты</h4>
+                        <div class="payment-methods">
+                            <div class="form-check payment-option">
+                                <input class="form-check-input" type="radio" name="payment" id="card" value="card" checked>
+                                <label class="form-check-label" for="card">
+                                    <i class="fas fa-credit-card me-2"></i>
+                                    Банковская карта
+                                    <small class="text-muted d-block">Visa, MasterCard, МИР</small>
+                                </label>
+                            </div>
+                            <div class="form-check payment-option">
+                                <input class="form-check-input" type="radio" name="payment" id="qiwi" value="qiwi">
+                                <label class="form-check-label" for="qiwi">
+                                    <i class="fas fa-wallet me-2"></i>
+                                    QIWI Кошелёк
+                                    <small class="text-muted d-block">Быстрая оплата через QIWI</small>
+                                </label>
+                            </div>
+                            <div class="form-check payment-option">
+                                <input class="form-check-input" type="radio" name="payment" id="yandex" value="yandex">
+                                <label class="form-check-label" for="yandex">
+                                    <i class="fas fa-money-bill me-2"></i>
+                                    Яндекс.Деньги
+                                    <small class="text-muted d-block">Оплата через Яндекс.Деньги</small>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Дополнительные опции -->
+                    <div class="form-section">
+                        <h4><i class="fas fa-cog me-2"></i>Дополнительные опции</h4>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="notifications" name="notifications" checked>
+                            <label class="form-check-label" for="notifications">
+                                Получать уведомления об обновлениях сервера
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="newsletter" name="newsletter">
+                            <label class="form-check-label" for="newsletter">
+                                Подписаться на новости и акции
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Комментарий -->
+                    <div class="form-section">
+                        <div class="mb-3">
+                            <label for="comment" class="form-label">Комментарий к заказу</label>
+                            <textarea class="form-control" id="comment" name="comment" rows="3" 
+                                      placeholder="Дополнительные пожелания или вопросы..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Сводка заказа -->
+            <div class="col-lg-4">
+                <div class="order-summary">
+                    <h4>Ваш заказ</h4>
+                    
+                    <div class="order-items">
+                        <% cartItems.forEach(item => { %>
+                            <div class="order-item">
+                                <div class="item-info">
+                                    <h6><%= item.name %></h6>
+                                    <small class="text-muted"><%= item.type %></small>
+                                </div>
+                                <div class="item-details">
+                                    <span class="quantity">× <%= item.quantity %></span>
+                                    <span class="price"><%= item.price * item.quantity %> ₽</span>
+                                </div>
+                            </div>
+                        <% }); %>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="summary-totals">
+                        <div class="summary-line">
+                            <span>Товаров:</span>
+                            <span><%= cartItems.length %></span>
+                        </div>
+                        <div class="summary-line">
+                            <span>Количество месяцев:</span>
+                            <span><%= cartItems.reduce((sum, item) => sum + item.quantity, 0) %></span>
+                        </div>
+                        <div class="summary-line">
+                            <span>Стоимость:</span>
+                            <span><%= total %> ₽</span>
+                        </div>
+                        <div class="summary-line">
+                            <span>Скидка:</span>
+                            <span class="text-success">0 ₽</span>
+                        </div>
+                        <hr>
+                        <div class="summary-total">
+                            <strong>
+                                <span>Итого:</span>
+                                <span><%= total %> ₽</span>
+                            </strong>
+                        </div>
+                    </div>
+                    
+                    <div class="order-actions">
+                        <button type="submit" class="btn btn-success btn-lg w-100 mb-3">
+                            <i class="fas fa-lock me-2"></i>
+                            Оплатить заказ
+                        </button>
+                        
+                        <a href="/cart" class="btn btn-outline-secondary w-100">
+                            <i class="fas fa-arrow-left me-2"></i>
+                            Вернуться в корзину
+                        </a>
+                    </div>
+                    
+                    <div class="security-info mt-3">
+                        <small class="text-muted">
+                            <i class="fas fa-shield-alt me-1"></i>
+                            Ваши данные защищены SSL шифрованием
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<%- include('partials/footer') %>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('checkoutForm');
+    
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Простая валидация
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const minecraftNick = document.getElementById('minecraft_nick').value.trim();
+        
+        if (!name || !email || !minecraftNick) {
+            alert('Пожалуйста, заполните все обязательные поля');
+            return;
+        }
+        
+        // Валидация email
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            alert('Пожалуйста, введите корректный email адрес');
+            return;
+        }
+        
+        // Валидация ника Minecraft (только буквы, цифры и _)
+        const nickRegex = /^[a-zA-Z0-9_]{3,16}$/;
+        if (!nickRegex.test(minecraftNick)) {
+            alert('Ник в Minecraft должен содержать только буквы, цифры и символ _ (от 3 до 16 символов)');
+            return;
+        }
+        
+        // Если всё в порядке, отправляем форму
+        this.submit();
+    });
+    
+    // Маска для телефона
+    const phoneInput = document.getElementById('phone');
+    phoneInput.addEventListener('input', function(e) {
+        let value = e.target.value.replace(/\D/g, '');
+        if (value.length > 0) {
+            if (value[0] === '8') value = '7' + value.slice(1);
+            if (value[0] === '7') {
+                value = value.slice(0, 11);
+                const formattedValue = value.replace(/(\d{1})(\d{3})(\d{3})(\d{2})(\d{2})/, '+$1 ($2) $3-$4-$5');
+                e.target.value = formattedValue;
+            }
+        }
+    });
+});
+</script>

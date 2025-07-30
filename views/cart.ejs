@@ -1,0 +1,270 @@
+<%- include('partials/header', { title: 'Корзина' }) %>
+
+<div class="container mt-5 pt-5">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="mb-4">
+                <i class="fas fa-shopping-cart me-2"></i>
+                Корзина покупок
+            </h1>
+        </div>
+    </div>
+
+    <% if (cartItems.length === 0) { %>
+        <!-- Пустая корзина -->
+        <div class="row">
+            <div class="col-12">
+                <div class="empty-cart text-center py-5">
+                    <i class="fas fa-shopping-cart fa-4x text-muted mb-4"></i>
+                    <h3>Ваша корзина пуста</h3>
+                    <p class="text-muted mb-4">Добавьте серверы в корзину, чтобы продолжить покупку</p>
+                    <a href="/servers" class="btn btn-primary btn-lg">
+                        <i class="fas fa-server me-2"></i>
+                        Посмотреть серверы
+                    </a>
+                </div>
+            </div>
+        </div>
+    <% } else { %>
+        <!-- Товары в корзине -->
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="cart-items">
+                    <% cartItems.forEach(item => { %>
+                        <div class="cart-item" data-server-id="<%= item.id %>">
+                            <div class="row align-items-center">
+                                <div class="col-md-2">
+                                    <img src="<%= item.image %>" alt="<%= item.name %>" 
+                                         onerror="this.src='https://via.placeholder.com/150x100/2196F3/FFFFFF?text=<%= item.type %>'"
+                                         class="img-fluid rounded">
+                                </div>
+                                <div class="col-md-4">
+                                    <h5 class="cart-item-title">
+                                        <a href="/server/<%= item.id %>"><%= item.name %></a>
+                                    </h5>
+                                    <p class="cart-item-description"><%= item.description %></p>
+                                    <span class="cart-item-type"><%= item.type %></span>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="quantity-controls">
+                                        <label class="form-label">Количество:</label>
+                                        <div class="input-group">
+                                            <button class="btn btn-outline-secondary quantity-btn" 
+                                                    data-action="decrease" data-server-id="<%= item.id %>">
+                                                <i class="fas fa-minus"></i>
+                                            </button>
+                                            <input type="number" class="form-control text-center quantity-input" 
+                                                   value="<%= item.quantity %>" min="1" max="10"
+                                                   data-server-id="<%= item.id %>">
+                                            <button class="btn btn-outline-secondary quantity-btn"
+                                                    data-action="increase" data-server-id="<%= item.id %>">
+                                                <i class="fas fa-plus"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="cart-item-price">
+                                        <span class="price"><%= item.price %> ₽</span>
+                                        <small class="period">/мес</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="cart-item-total">
+                                        <strong><%= item.price * item.quantity %> ₽</strong>
+                                        <button class="btn btn-outline-danger btn-sm mt-2 remove-item" 
+                                                data-server-id="<%= item.id %>">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    <% }); %>
+                </div>
+                
+                <!-- Дополнительные действия -->
+                <div class="cart-actions mt-4">
+                    <a href="/servers" class="btn btn-outline-primary">
+                        <i class="fas fa-arrow-left me-2"></i>
+                        Продолжить покупки
+                    </a>
+                    <button class="btn btn-outline-secondary ms-2" id="clear-cart">
+                        <i class="fas fa-trash me-2"></i>
+                        Очистить корзину
+                    </button>
+                </div>
+            </div>
+
+            <!-- Итоги заказа -->
+            <div class="col-lg-4">
+                <div class="cart-summary">
+                    <h4>Итого по заказу</h4>
+                    
+                    <div class="summary-item">
+                        <span>Товаров в корзине:</span>
+                        <span><%= cartItems.length %></span>
+                    </div>
+                    
+                    <div class="summary-item">
+                        <span>Общее количество:</span>
+                        <span><%= cartItems.reduce((sum, item) => sum + item.quantity, 0) %> мес.</span>
+                    </div>
+                    
+                    <div class="summary-item">
+                        <span>Стоимость:</span>
+                        <span><%= total %> ₽</span>
+                    </div>
+                    
+                    <div class="summary-item">
+                        <span>Скидка:</span>
+                        <span class="text-success">0 ₽</span>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="summary-total">
+                        <strong>
+                            <span>К оплате:</span>
+                            <span><%= total %> ₽</span>
+                        </strong>
+                    </div>
+                    
+                    <div class="checkout-section">
+                        <a href="/checkout" class="btn btn-success btn-lg w-100 mb-3">
+                            <i class="fas fa-credit-card me-2"></i>
+                            Перейти к оплате
+                        </a>
+                        
+                        <div class="payment-info">
+                            <small class="text-muted">
+                                <i class="fas fa-shield-alt me-1"></i>
+                                Безопасная оплата
+                            </small>
+                        </div>
+                    </div>
+                    
+                    <!-- Промокод -->
+                    <div class="promo-section mt-4">
+                        <h6>Есть промокод?</h6>
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Введите промокод" id="promoCode">
+                            <button class="btn btn-outline-secondary" id="applyPromo">
+                                Применить
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <% } %>
+</div>
+
+<%- include('partials/footer') %>
+
+<script>
+// Обновление количества товаров
+document.addEventListener('DOMContentLoaded', function() {
+    // Кнопки изменения количества
+    document.querySelectorAll('.quantity-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const action = this.dataset.action;
+            const serverId = this.dataset.serverId;
+            const input = document.querySelector(`input[data-server-id="${serverId}"]`);
+            let quantity = parseInt(input.value);
+            
+            if (action === 'increase' && quantity < 10) {
+                quantity++;
+            } else if (action === 'decrease' && quantity > 1) {
+                quantity--;
+            }
+            
+            input.value = quantity;
+            updateCartItem(serverId, quantity);
+        });
+    });
+    
+    // Прямое изменение в поле ввода
+    document.querySelectorAll('.quantity-input').forEach(input => {
+        input.addEventListener('change', function() {
+            const serverId = this.dataset.serverId;
+            let quantity = parseInt(this.value);
+            
+            if (quantity < 1) quantity = 1;
+            if (quantity > 10) quantity = 10;
+            
+            this.value = quantity;
+            updateCartItem(serverId, quantity);
+        });
+    });
+    
+    // Удаление товаров
+    document.querySelectorAll('.remove-item').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const serverId = this.dataset.serverId;
+            removeFromCart(serverId);
+        });
+    });
+    
+    // Очистка корзины
+    const clearBtn = document.getElementById('clear-cart');
+    if (clearBtn) {
+        clearBtn.addEventListener('click', function() {
+            if (confirm('Вы уверены, что хотите очистить корзину?')) {
+                // Удаляем все товары
+                document.querySelectorAll('.remove-item').forEach(btn => {
+                    const serverId = btn.dataset.serverId;
+                    removeFromCart(serverId);
+                });
+                setTimeout(() => location.reload(), 1000);
+            }
+        });
+    }
+    
+    // Применение промокода
+    const applyPromoBtn = document.getElementById('applyPromo');
+    if (applyPromoBtn) {
+        applyPromoBtn.addEventListener('click', function() {
+            const promoCode = document.getElementById('promoCode').value;
+            if (promoCode.trim()) {
+                alert('Функция промокодов будет доступна в ближайшее время!');
+            }
+        });
+    }
+});
+
+function updateCartItem(serverId, quantity) {
+    fetch('/update-cart', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ serverId, quantity })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            location.reload();
+        }
+    })
+    .catch(error => console.error('Error:', error));
+}
+
+function removeFromCart(serverId) {
+    fetch('/remove-from-cart', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ serverId })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            document.querySelector(`[data-server-id="${serverId}"]`).remove();
+            setTimeout(() => location.reload(), 500);
+        }
+    })
+    .catch(error => console.error('Error:', error));
+}
+</script>

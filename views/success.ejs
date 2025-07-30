@@ -1,0 +1,131 @@
+<%- include('partials/header', { title: 'Спасибо за покупку!' }) %>
+
+<div class="container mt-5 pt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="success-page text-center">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle text-success"></i>
+                </div>
+                
+                <h1 class="success-title">Спасибо за покупку!</h1>
+                <p class="success-subtitle">Ваш заказ успешно оформлен</p>
+                
+                <div class="success-content">
+                    <div class="alert alert-success">
+                        <h5><i class="fas fa-user me-2"></i>Привет, <%= name %>!</h5>
+                        <p class="mb-0">Мы получили ваш заказ и уже начали его обработку.</p>
+                    </div>
+                    
+                    <div class="next-steps">
+                        <h4>Что дальше?</h4>
+                        <div class="steps">
+                            <div class="step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h6>Проверьте email</h6>
+                                    <p>На вашу почту отправлены данные для подключения к серверу</p>
+                                </div>
+                            </div>
+                            
+                            <div class="step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h6>Подключитесь к серверу</h6>
+                                    <p>Используйте IP адрес из письма для подключения</p>
+                                </div>
+                            </div>
+                            
+                            <div class="step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h6>Начните играть!</h6>
+                                    <p>Наслаждайтесь игрой на вашем новом сервере</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="connection-info">
+                        <h5>Информация для подключения</h5>
+                        <div class="info-card">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <strong>IP адрес сервера:</strong><br>
+                                    <code>play.minecraftshop.ru</code>
+                                </div>
+                                <div class="col-md-6">
+                                    <strong>Версия Minecraft:</strong><br>
+                                    1.20.1 (рекомендуется)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="support-info">
+                        <h5>Нужна помощь?</h5>
+                        <p>Если у вас возникли вопросы или проблемы с подключением, обратитесь в нашу поддержку:</p>
+                        <div class="support-contacts">
+                            <a href="#" class="btn btn-outline-primary me-2">
+                                <i class="fab fa-discord me-2"></i>
+                                Discord
+                            </a>
+                            <a href="#" class="btn btn-outline-secondary me-2">
+                                <i class="fas fa-envelope me-2"></i>
+                                Email
+                            </a>
+                            <a href="#" class="btn btn-outline-info">
+                                <i class="fas fa-question-circle me-2"></i>
+                                FAQ
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="success-actions">
+                    <a href="/servers" class="btn btn-primary btn-lg me-3">
+                        <i class="fas fa-server me-2"></i>
+                        Купить ещё серверы
+                    </a>
+                    <a href="/" class="btn btn-outline-secondary btn-lg">
+                        <i class="fas fa-home me-2"></i>
+                        На главную
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Дополнительная информация -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="additional-info">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="info-item text-center">
+                            <i class="fas fa-clock text-primary fa-2x mb-3"></i>
+                            <h6>Мгновенная активация</h6>
+                            <p class="text-muted">Ваш сервер активируется в течение 5 минут</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="info-item text-center">
+                            <i class="fas fa-headset text-success fa-2x mb-3"></i>
+                            <h6>Поддержка 24/7</h6>
+                            <p class="text-muted">Наша команда готова помочь в любое время</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="info-item text-center">
+                            <i class="fas fa-shield-alt text-warning fa-2x mb-3"></i>
+                            <h6>Гарантия качества</h6>
+                            <p class="text-muted">Стабильная работа и высокое качество сервиса</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

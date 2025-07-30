@@ -1,0 +1,170 @@
+<%- include('partials/header') %>
+
+<!-- Героическая секция -->
+<section class="hero-section">
+    <div class="hero-overlay">
+        <div class="container">
+            <div class="row align-items-center min-vh-100">
+                <div class="col-lg-6">
+                    <div class="hero-content text-white">
+                        <h1 class="display-4 fw-bold mb-4">
+                            Лучшие Minecraft серверы
+                        </h1>
+                        <p class="lead mb-4">
+                            Откройте для себя удивительный мир Minecraft с нашими премиальными серверами. 
+                            Уникальные режимы игры, дружелюбное сообщество и незабываемые приключения ждут вас!
+                        </p>
+                        <div class="hero-buttons">
+                            <a href="/servers" class="btn btn-primary btn-lg me-3">
+                                <i class="fas fa-server me-2"></i>
+                                Все серверы
+                            </a>
+                            <a href="#popular" class="btn btn-outline-light btn-lg">
+                                <i class="fas fa-star me-2"></i>
+                                Популярные
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-image text-center">
+                        <img src="https://via.placeholder.com/500x400/4CAF50/FFFFFF?text=Minecraft+World" 
+                             alt="Minecraft World" class="img-fluid rounded shadow-lg">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Особенности -->
+<section class="features-section py-5">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-12">
+                <h2 class="section-title">Почему выбирают нас?</h2>
+                <p class="section-subtitle">Мы предлагаем лучший игровой опыт</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card text-center h-100">
+                    <div class="feature-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h4>Высокая производительность</h4>
+                    <p>Мощные серверы с отличной производительностью и минимальными лагами</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="feature-card text-center h-100">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4>Защита от гриферов</h4>
+                    <p>Продвинутые системы защиты и модерация для безопасной игры</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="feature-card text-center h-100">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h4>Активное сообщество</h4>
+                    <p>Тысячи игроков онлайн и дружелюбное сообщество</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Популярные серверы -->
+<section id="popular" class="popular-section py-5 bg-light">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-12">
+                <h2 class="section-title">Популярные серверы</h2>
+                <p class="section-subtitle">Выберите сервер по вкусу</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <% servers.forEach(server => { %>
+                <div class="col-lg-4 col-md-6">
+                    <div class="server-card h-100">
+                        <div class="server-image">
+                            <img src="<%= server.image %>" alt="<%= server.name %>" 
+                                 onerror="this.src='https://via.placeholder.com/400x200/2196F3/FFFFFF?text=<%= server.type %>'"
+                                 class="card-img-top">
+                            <div class="server-type-badge">
+                                <%= server.type %>
+                            </div>
+                        </div>
+                        
+                        <div class="card-body">
+                            <h5 class="card-title"><%= server.name %></h5>
+                            <p class="card-text"><%= server.description %></p>
+                            
+                            <div class="server-info">
+                                <div class="info-item">
+                                    <i class="fas fa-users"></i>
+                                    <span><%= server.players %> игроков</span>
+                                </div>
+                                <div class="info-item">
+                                    <i class="fas fa-code-branch"></i>
+                                    <span>v<%= server.version %></span>
+                                </div>
+                            </div>
+                            
+                            <div class="server-price">
+                                <span class="price"><%= server.price %> ₽</span>
+                                <span class="period">/месяц</span>
+                            </div>
+                        </div>
+                        
+                        <div class="card-footer">
+                            <div class="server-actions">
+                                <a href="/server/<%= server.id %>" class="btn btn-outline-primary">
+                                    <i class="fas fa-info-circle"></i>
+                                    Подробнее
+                                </a>
+                                <button class="btn btn-primary add-to-cart" data-server-id="<%= server.id %>">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    В корзину
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+        
+        <div class="text-center mt-5">
+            <a href="/servers" class="btn btn-primary btn-lg">
+                <i class="fas fa-server me-2"></i>
+                Посмотреть все серверы
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- CTA секция -->
+<section class="cta-section py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h2 class="text-white mb-3">Готовы начать приключение?</h2>
+                <p class="text-white-50 mb-4">Присоединяйтесь к тысячам игроков уже сегодня!</p>
+                <a href="/servers" class="btn btn-light btn-lg">
+                    <i class="fas fa-play me-2"></i>
+                    Начать играть
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<%- include('partials/footer') %>

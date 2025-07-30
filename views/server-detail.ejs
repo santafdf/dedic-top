@@ -1,0 +1,255 @@
+<%- include('partials/header', { title: server.name }) %>
+
+<div class="container mt-5 pt-5">
+    <!-- Хлебные крошки -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Главная</a></li>
+            <li class="breadcrumb-item"><a href="/servers">Серверы</a></li>
+            <li class="breadcrumb-item active"><%= server.name %></li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <!-- Изображение сервера -->
+        <div class="col-lg-6">
+            <div class="server-detail-image">
+                <img src="<%= server.image %>" alt="<%= server.name %>" 
+                     onerror="this.src='https://via.placeholder.com/600x400/2196F3/FFFFFF?text=<%= server.type %>'"
+                     class="img-fluid rounded shadow">
+                <div class="server-type-badge-large">
+                    <%= server.type %>
+                </div>
+            </div>
+        </div>
+
+        <!-- Информация о сервере -->
+        <div class="col-lg-6">
+            <div class="server-detail-info">
+                <h1 class="server-title"><%= server.name %></h1>
+                <p class="server-description"><%= server.description %></p>
+
+                <!-- Статистика сервера -->
+                <div class="server-stats">
+                    <div class="stat-item">
+                        <i class="fas fa-users text-primary"></i>
+                        <div>
+                            <strong><%= server.players %></strong>
+                            <small>Игроков онлайн</small>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-code-branch text-success"></i>
+                        <div>
+                            <strong>v<%= server.version %></strong>
+                            <small>Версия Minecraft</small>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-tag text-warning"></i>
+                        <div>
+                            <strong><%= server.type %></strong>
+                            <small>Тип сервера</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Особенности сервера -->
+                <div class="server-features-detail">
+                    <h5>Особенности сервера:</h5>
+                    <div class="features-grid">
+                        <% server.features.forEach(feature => { %>
+                            <div class="feature-item">
+                                <i class="fas fa-check text-success"></i>
+                                <span><%= feature %></span>
+                            </div>
+                        <% }); %>
+                    </div>
+                </div>
+
+                <!-- Цена и действия -->
+                <div class="server-pricing">
+                    <div class="price-section">
+                        <div class="price-display">
+                            <span class="price-value"><%= server.price %> ₽</span>
+                            <span class="price-period">/месяц</span>
+                        </div>
+                        <p class="price-note">Безлимитный доступ ко всем функциям</p>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn btn-primary btn-lg add-to-cart" data-server-id="<%= server.id %>">
+                            <i class="fas fa-shopping-cart me-2"></i>
+                            Добавить в корзину
+                        </button>
+                        <button class="btn btn-outline-secondary btn-lg" data-bs-toggle="modal" data-bs-target="#connectModal">
+                            <i class="fas fa-info-circle me-2"></i>
+                            Как подключиться
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Дополнительная информация -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="server-details-tabs">
+                <ul class="nav nav-pills justify-content-center mb-4" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#description">
+                            Описание
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#rules">
+                            Правила
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#commands">
+                            Команды
+                        </button>
+                    </li>
+                </ul>
+
+                <div class="tab-content">
+                    <div class="tab-pane fade show active" id="description">
+                        <div class="content-card">
+                            <h4>Подробное описание</h4>
+                            <p>Добро пожаловать на <strong><%= server.name %></strong> - один из лучших <%= server.type %> серверов! 
+                            Мы предлагаем уникальный игровой опыт с множеством интересных возможностей.</p>
+                            
+                            <h5>Что вас ждет:</h5>
+                            <ul>
+                                <% server.features.forEach(feature => { %>
+                                    <li><%= feature %></li>
+                                <% }); %>
+                            </ul>
+                            
+                            <p>Наш сервер работает круглосуточно и обеспечивает стабильное соединение для всех игроков. 
+                            Присоединяйтесь к нашему сообществу и начните своё незабываемое приключение уже сегодня!</p>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="rules">
+                        <div class="content-card">
+                            <h4>Правила сервера</h4>
+                            <ol>
+                                <li>Уважайте других игроков</li>
+                                <li>Не используйте читы и моды, дающие преимущество</li>
+                                <li>Не спамьте в чате</li>
+                                <li>Не стройте рядом с чужими постройками без разрешения</li>
+                                <li>Соблюдайте правила игрового режима</li>
+                                <li>Не рекламируйте другие серверы</li>
+                                <li>Слушайте администрацию</li>
+                            </ol>
+                            <div class="alert alert-warning">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                За нарушение правил предусмотрены санкции от предупреждения до бана.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="commands">
+                        <div class="content-card">
+                            <h4>Основные команды</h4>
+                            <div class="command-list">
+                                <div class="command-item">
+                                    <code>/spawn</code>
+                                    <span>Телепортация на спавн</span>
+                                </div>
+                                <div class="command-item">
+                                    <code>/home</code>
+                                    <span>Телепортация домой</span>
+                                </div>
+                                <div class="command-item">
+                                    <code>/sethome</code>
+                                    <span>Установить дом</span>
+                                </div>
+                                <div class="command-item">
+                                    <code>/warp</code>
+                                    <span>Телепортация на варп</span>
+                                </div>
+                                <div class="command-item">
+                                    <code>/tpa [ник]</code>
+                                    <span>Запрос телепортации к игроку</span>
+                                </div>
+                                <div class="command-item">
+                                    <code>/bal</code>
+                                    <span>Проверить баланс</span>
+                                </div>
+                                <div class="command-item">
+                                    <code>/shop</code>
+                                    <span>Открыть магазин</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Похожие серверы -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <h3 class="text-center mb-4">Другие серверы этого типа</h3>
+            <div class="text-center">
+                <a href="/servers?type=<%= server.type.toLowerCase() %>" class="btn btn-outline-primary">
+                    <i class="fas fa-server me-2"></i>
+                    Посмотреть все <%= server.type %> серверы
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно с информацией о подключении -->
+<div class="modal fade" id="connectModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Как подключиться к серверу</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="connect-info">
+                    <h6>IP адрес сервера:</h6>
+                    <div class="server-ip">
+                        <code id="serverIP">play.minecraftshop.ru</code>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="copyIP()">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    
+                    <h6 class="mt-3">Инструкция:</h6>
+                    <ol>
+                        <li>Откройте Minecraft версии <%= server.version %></li>
+                        <li>Выберите "Сетевая игра"</li>
+                        <li>Нажмите "Добавить сервер"</li>
+                        <li>Введите IP адрес: <code>play.minecraftshop.ru</code></li>
+                        <li>Нажмите "Готово" и подключайтесь!</li>
+                    </ol>
+                    
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        После покупки вы получите подробные инструкции по подключению на email.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>
+
+<script>
+function copyIP() {
+    const ip = document.getElementById('serverIP').textContent;
+    navigator.clipboard.writeText(ip).then(() => {
+        alert('IP адрес скопирован!');
+    });
+}
+</script>
