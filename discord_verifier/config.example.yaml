@@ -1,0 +1,35 @@
+tokens:
+  coordinator: "YOUR_COORDINATOR_BOT_TOKEN"
+  verifiers:
+    - "YOUR_VERIFIER_BOT_TOKEN_1"
+    - "YOUR_VERIFIER_BOT_TOKEN_2"
+    - "YOUR_VERIFIER_BOT_TOKEN_3"
+
+guild_id: 0
+
+voice:
+  sentinel_channel_id: 0
+  slot_channel_ids:
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  post_verify_category_id: 0
+
+roles:
+  pre_verification_role_id: 0
+  underage_role_id: 0
+  male_role_id: 0
+  female_role_id: 0
+
+audio:
+  use_pre_recorded_files: true
+  prompts_dir: "assets/prompts"
+  language: "ru"
+  record_seconds_name: 5
+  record_seconds_age: 4
