@@ -1,0 +1,15 @@
+# Core Discord bot (voice + interactions)
+py-cord==2.5.0
+PyNaCl==1.5.0
+
+# Text-to-Speech (Edge TTS, outputs MP3)
+edge-tts==6.1.8
+
+# Speech-to-Text (offline, optional; requires ru model)
+vosk==0.3.45
+
+# Audio utilities
+pydub==0.25.1
+
+# Config parsing
+PyYAML==6.0.1
